@@ -1,0 +1,622 @@
+:root {
+    --grn: #2E6230;
+    --light-grn: rgb(213, 247, 213);
+    --bright-green: #00dc82;
+    --bright-green-hover: #00c471;
+    --rd: #dd3d3d;
+    --blk: black;
+    --wit: white;
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--grn);
+    margin-bottom: 1.5rem;
+}
+nav {
+    background-color: var(--wit); 
+}
+
+.main-button {
+    background-color: var(--bright-green) !important;
+    color:var(--wit);
+}
+
+.main-button-outline {
+    background-color: transparent !important;
+    border-color:var(--bright-green);
+}
+
+    .main-button-outline:hover {
+        background-color: var(--bright-green) !important;
+        color: var(--wit);
+    }
+
+.main-button:hover {
+    background-color: var(--bright-green-hover) !important;
+    color:var(--wit);
+}
+
+.simple-button {
+    background-color:var(--wit) !important;
+    border-color:var(--bright-green) !important;
+}
+.simple-button:hover {
+    background-color:var(--bright-green) !important;
+    border-color:var(--bright-green-hover) !important;
+}
+
+.bg-image-blurred {
+    background-image: url('../img/5807675127662493824.png'); /* Path to your blurred image */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* IT Services Section Styles */
+.it-services {
+    padding-top: 4rem; /* Adjust as needed */
+    padding-bottom: 4rem; /* Adjust as needed */
+    background-color: #f8f9fa; /* Light background */
+}
+
+    .it-services h2 {
+        font-size: 2.5rem;
+        color: #343a40; /* Dark heading text */
+        font-weight: bold;
+        margin-bottom: 2rem;
+    }
+
+    .it-services .icon-circle {
+        width: 80px; /* Adjust size as needed */
+        height: 80px; /* Adjust size as needed */
+        border: 2px solid #28a745; /* Green border color */
+        border-radius: 50%;
+        color: #28a745; /* Green icon color */
+        font-size: 2rem; /* Adjust icon size */
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .it-services p {
+        font-size: 1rem;
+        color: #6c757d; /* Muted text color */
+        margin-top: 0.5rem;
+    }
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 767.98px) {
+    .it-services .col-md-3 {
+        width: 50%; /* Two columns on smaller screens */
+    }
+}
+
+@media (max-width: 575.98px) {
+    .it-services .col-md-3 {
+        width: 100%; /* One column on even smaller screens */
+    }
+}
+
+
+.profile-dropdown {
+    position: relative;
+}
+
+.profile-menu {
+    position: absolute;
+    top: calc(100% + 5px); /* Position below the toggle */
+    left: -45px; /* Align to the left */
+    z-index: 1000; /* Ensure it's on top of other elements */
+    display: none; /* Hidden by default */
+    min-width: 200px; /* Adjust width as needed */
+}
+
+.profile-toggle {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+/* Basic styling for the footer */
+footer {
+    background-color: var(--light-grn); /* Light gray background, same as Bootstrap's bg-light */
+    padding-top: 1.5rem; /* Adjust top padding as needed */
+    padding-bottom: 1.5rem; /* Adjust bottom padding as needed */
+    color: #6c757d; /* Muted text color, same as Bootstrap's text-muted */
+    border-top: 1px solid #dee2e6; /* Light gray top border for separation */
+}
+
+    /* Styling for the container within the footer */
+    footer .container {
+        max-width: 1140px; /* Bootstrap's default container max-width for larger screens */
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 15px; /* Bootstrap's default container padding */
+        padding-right: 15px; /* Bootstrap's default container padding */
+    }
+
+    /* Styling for the row containing the columns */
+    footer .row {
+        display: flex;
+        flex-wrap: wrap; /* Allow columns to wrap on smaller screens */
+        margin-top: calc(-1 * 15px); /* Negative margin to offset column padding */
+        margin-left: calc(-1 * 15px);
+        margin-right: calc(-1 * 15px);
+    }
+
+    /* Styling for individual columns */
+    footer .col-md-4,
+    footer .col-md-2 {
+        position: relative;
+        width: 100%;
+        padding-right: 15px;
+        padding-left: 15px;
+    }
+
+@media (min-width: 768px) {
+    footer .col-md-4 {
+        flex: 0 0 auto;
+        width: 33.333333%;
+    }
+
+    footer .col-md-2 {
+        flex: 0 0 auto;
+        width: 16.666667%;
+    }
+}
+
+/* Styling for the logo and iTeam title */
+footer .align-items-center {
+    align-items: center !important; /* Override Bootstrap's utility class with !important if needed */
+}
+
+footer .align-items-md-start {
+    align-items: flex-start !important; /* Override Bootstrap's utility class with !important if needed */
+}
+
+footer img {
+    height: 80px; /* Consistent with the HTML */
+}
+
+footer h5 {
+    font-size: 1.25rem; /* Slightly smaller than default h5 */
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Styling for the social media icons */
+footer .btn-outline-primary,
+footer .btn-outline-info,
+footer .btn-outline-warning {
+    border-color: #007bff; /* Primary blue */
+    color: #007bff;
+}
+
+footer .btn-outline-info {
+    border-color: #17a2b8; /* Info cyan */
+    color: #17a2b8;
+}
+
+footer .btn-outline-warning {
+    border-color: #ffc107; /* Warning yellow */
+    color: #ffc107;
+}
+
+    footer .btn-outline-primary:hover,
+    footer .btn-outline-info:hover,
+    footer .btn-outline-warning:hover {
+        background-color: transparent;
+        border-color: inherit;
+        color: inherit;
+    }
+
+footer .btn-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    border-radius: 0.2rem;
+}
+
+footer .rounded-circle {
+    border-radius: 50% !important; /* Ensure perfect circles */
+}
+
+footer .me-2 {
+    margin-right: 0.5rem !important; /* Bootstrap's margin-right utility */
+}
+
+/* Styling for the navigation links */
+footer h5 {
+    font-size: 1rem;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+    color: #343a40; /* Darker text for headings */
+    font-weight: 500;
+}
+
+footer .list-unstyled {
+    padding-left: 0;
+    list-style: none;
+}
+
+    footer .list-unstyled li {
+        margin-bottom: 0.25rem;
+    }
+
+footer a {
+    color: #6c757d;
+    text-decoration: none;
+}
+
+    footer a:hover {
+        color: #0056b3; /* Darker color on hover */
+        text-decoration: underline;
+    }
+
+/* Styling for the horizontal rule */
+footer hr {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    border: 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Styling for the copyright text */
+footer p {
+    font-size: 0.875rem;
+    margin-top: 1rem;
+    margin-bottom: 0;
+    text-align: center;
+    color: #6c757d;
+}
+
+/* Responsive adjustments (optional, but good practice) */
+@media (max-width: 767.98px) {
+    footer .col-md-4 {
+        margin-bottom: 1rem;
+        text-align: center;
+    }
+
+    footer .col-md-2 {
+        margin-bottom: 1rem;
+        text-align: center;
+    }
+}
+
+.footer-contact {
+    background-color: #f8f9fa;
+}
+
+    .footer-contact h5 {
+        font-weight: bold;
+        color: #333;
+    }
+
+.social-icons .social-icon {
+    font-size: 1rem;
+    color: #666;
+    transition: color 0.3s, transform 0.3s;
+}
+
+    .social-icons .social-icon:hover {
+        transform: scale(1.2);
+    }
+
+/* Platform Colors */
+.social-icon.instagram:hover {
+    color: #E1306C; /* Instagram pink */
+}
+
+.social-icon.youtube:hover {
+    color: #FF0000; /* YouTube red */
+}
+
+.social-icon.facebook:hover {
+    color: #1877F2; /* Facebook blue */
+}
+
+.social-icon.linkedin:hover {
+    color: #0077B5; /* LinkedIn blue */
+}
+
+.social-icon.whatsapp:hover {
+    color: #25D366; /* WhatsApp green */
+}
+
+
+/* START GPA MAIN */
+.gpa-main {
+    background-color: var(--wit);
+    color: var(--light-green);
+}
+
+.input-underline {
+    border: none;
+    border-bottom: 2px solid var(--bright-green); /* Customize color */
+    border-radius: 0;
+    background-color: transparent;
+    outline: none;
+    box-shadow: none;
+}
+
+    .input-underline:focus {
+        border-bottom-color: #00c471; /* Hover/focus color */
+        box-shadow: none;
+    }
+
+
+.card {
+    border: 1px solid #4CAF50;
+    border-radius: 8px;
+    padding: 20px;
+    font-family: 'Arial', sans-serif;
+}
+
+.material-title {
+    font-weight: bold;
+    text-align: right;
+    margin-bottom: 10px;
+}
+
+.form-check-label {
+    font-size: 14px;
+    color: #333;
+}
+
+.form-check-input {
+    accent-color: var(--grn) !important; /* Radio button color */
+}
+
+.form-select {
+    background-color: var(--grn) !important;
+    border: 1px solid #4CAF50;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 14px;
+    color: #333;
+}
+
+    .form-select:focus {
+        border-color: #4CAF50;
+        box-shadow: 0 0 0 0.25rem rgba(76, 175, 80, 0.25);
+    }
+
+.additional-section {
+    display: none; /* Initially hidden */
+    margin-top: 10px;
+}
+
+    .additional-section h6 {
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+
+
+
+
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+    .table-responsive thead {
+        background-color: var(--grn);
+    }
+
+    .table-responsive tr:nth-child(even) {
+        background-color: var(--light-grn); 
+    }
+
+    .table-responsive tbody > tr:hover {
+        background: rgb(112, 235, 149);
+    }
+
+    .table-responsive button {
+        background-color: transparent;
+        font-size: 1rem;
+        border-color: transparent;
+        color:var(--grn);
+    }
+
+
+
+
+
+
+
+
+
+body {
+    background-color: #f8f9fa;
+}
+
+.course-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+}
+
+    .course-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+.course-img-top {
+    height: 150px;
+    background-size: cover;
+    background-position: center;
+}
+
+.course-header {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+}
+
+    .course-header i {
+        margin-right: 5px;
+        color: #4CAF50;
+    }
+
+.course-body {
+    padding: 15px;
+    flex-grow: 1;
+}
+
+.course-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.course-desc {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.course-footer {
+    padding: 10px 15px 15px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-more {
+    background-color: var(--grn);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 0.85rem;
+    transition: background-color 0.3s ease;
+}
+
+    .btn-more:hover {
+        background-color: #45a049;
+    }
+
+
+
+
+.cardGPA {
+    background-color: #e9ffe8; /* Light green background */
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.card-close-btn {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 1.2rem;
+    color: red;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+    .card-close-btn:hover {
+        color: darkred;
+        transform: scale(1.2);
+    }
+
+.card-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #2E6230;
+}
+
+.form-select {
+    background-color: rgb(213, 247, 213) !important;
+    border: none;
+    border-radius: 5px;
+}
+
+.addCardsHere {
+    margin: auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#gpaResult {
+    text-align: center;
+    font-size: 1.2rem;
+    margin-top: 20px;
+    font-weight: bold;
+    color: #2E6230;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgb(213, 247, 213,0.1); /* Light blue overlay */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+.modal-content {
+    background-color: #e9ffe8;
+    border-left: 5px solid #2E6230;
+    color: #2E6230;
+    font-weight: bold;
+    position: relative;
+    padding: 2rem !important;
+}
+
+.d-none {
+    display: none !important;
+}
+
+.nav-link {
+    color: var(--grn) !important;
+}
+
+.active {
+    background-color: var(--light-grn) !important;
+}
+
+.input-group-text {
+    background-color: #e9ffe8;
+    border: none;
+    color: #2E6230;
+}
+
+#searchInput {
+    border-left: none;
+}

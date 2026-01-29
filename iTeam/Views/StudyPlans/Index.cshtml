@@ -1,0 +1,238 @@
+﻿@{
+    ViewData["Title"] = "Study Plans";
+}
+
+<style>
+    .curriculum-img-style {
+        max-width: 100%;
+        height: auto;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease-in-out;
+        object-fit: contain;
+        background-color: #fff;
+        padding: 10px;
+        margin: auto;
+        display: block;
+        max-height: 500px;
+        width: auto;
+    }
+
+    .card {
+        transition: transform 0.3s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+    .bi-whatsapp {
+        font-size: 1.2rem;
+    }
+
+    .card-title {
+        color: #2E6230;
+        font-weight: bold;
+    }
+</style>
+
+
+    <div class="container shadow gpa-main p-5 mt-5 mb-5">
+        <h2 class="section-title mb-4">Study Plans</h2>
+    <h6 class="mb-5">You can find the study plans for all majors of the Faculty of Information Technology at the University of Jordan.</h6>
+
+        <!-- Major Buttons -->
+        <div class="major-buttons mb-4 d-flex justify-content-center align-items-center" id="majorButtons">
+            <button class="btn main-button me-2" data-major="CS">CS</button>
+            <button class="btn main-button-outline me-2" data-major="CYS">CYS</button>
+            <button class="btn main-button-outline me-2" data-major="CIS">CIS</button>
+            <button class="btn main-button-outline me-2" data-major="BIT">BIT</button>
+            <button class="btn main-button-outline me-2" data-major="AI">AI</button>
+            <button class="btn main-button-outline" data-major="DS">DS</button>
+        </div>
+
+        <!-- Curriculum Image -->
+        <div class="curriculum-image">
+            <img id="curriculumImage" src="~/img/Study_Plans_Images/CS.png" alt="Curriculum Map" class="img-fluid curriculum-img-style" />
+        </div>
+
+        <!-- Download Button -->
+        <div class="action-buttons mt-4 text-center mb-5">
+            <button class="btn main-button" id="downloadBtn">Download Image</button>
+        </div>
+
+    <section class="contact-section py-5">
+        <div class="container">
+            <h3 class="section-title  mb-4">Contact the iTeam Members</h3>
+            <p class=" text-muted mb-5">
+                You can also contact the iTeam members for inquiries about your study table.
+            </p>
+
+            <div class="row g-4 justify-content-center">
+
+                <!-- Major Card Template -->
+                @* Repeat this card for each major *@
+
+                <!-- CS -->
+                <div class="col-md-4">
+                    <div class="card shadow-sm border-0 rounded-3 h-100" style="background-color: #e9ffe8;">
+                        <div class="card-body p-4">
+                            <h5 class="card-title text-success fw-bold mb-3">CS - Computer Science</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2 d-flex align-items-center">
+                                    <i class="bi bi-whatsapp text-success me-2"></i>
+                                    <a href="https://wa.me/+962790528268 " target="_blank" class="text-decoration-none text-dark fw-medium">Abood Zatar</a>
+                                </li>
+                                <li class="mb-2 d-flex align-items-center">
+                                    <i class="bi bi-whatsapp text-success me-2"></i>
+                                    <a href="https://wa.me/987654321 " target="_blank" class="text-decoration-none text-dark fw-medium">Sara Mohammad</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CIS -->
+                <div class="col-md-4">
+                    <div class="card shadow-sm border-0 rounded-3 h-100" style="background-color: #e9ffe8;">
+                        <div class="card-body p-4">
+                            <h5 class="card-title text-success fw-bold mb-3">CIS - Computer Info Systems</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2 d-flex align-items-center">
+                                    <i class="bi bi-whatsapp text-success me-2"></i>
+                                    <a href="https://wa.me/123456789 " target="_blank" class="text-decoration-none text-dark fw-medium">Lina Khalid</a>
+                                </li>
+                                <li class="mb-2 d-flex align-items-center">
+                                    <i class="bi bi-whatsapp text-success me-2"></i>
+                                    <a href="https://wa.me/987654321 " target="_blank" class="text-decoration-none text-dark fw-medium">Ahmad Tariq</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI -->
+                <div class="col-md-4">
+                    <div class="card shadow-sm border-0 rounded-3 h-100" style="background-color: #e9ffe8;">
+                        <div class="card-body p-4">
+                            <h5 class="card-title text-success fw-bold mb-3">AI - Artificial Intelligence</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2 d-flex align-items-center">
+                                    <i class="bi bi-whatsapp text-success me-2"></i>
+                                    <a href="https://wa.me/123456789 " target="_blank" class="text-decoration-none text-dark fw-medium">Omar Ahmed</a>
+                                </li>
+                                <li class="mb-2 d-flex align-items-center">
+                                    <i class="bi bi-whatsapp text-success me-2"></i>
+                                    <a href="https://wa.me/987654321 " target="_blank" class="text-decoration-none text-dark fw-medium">Nour Hanin</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DS -->
+                <div class="col-md-4">
+                    <div class="card shadow-sm border-0 rounded-3 h-100" style="background-color: #e9ffe8;">
+                        <div class="card-body p-4">
+                            <h5 class="card-title text-success fw-bold mb-3">DS - Data Science</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2 d-flex align-items-center">
+                                    <i class="bi bi-whatsapp text-success me-2"></i>
+                                    <a href="https://wa.me/123456789 " target="_blank" class="text-decoration-none text-dark fw-medium">Yousef Sami</a>
+                                </li>
+                                <li class="mb-2 d-flex align-items-center">
+                                    <i class="bi bi-whatsapp text-success me-2"></i>
+                                    <a href="https://wa.me/987654321 " target="_blank" class="text-decoration-none text-dark fw-medium">Rana Khaled</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CYS -->
+                <div class="col-md-4">
+                    <div class="card shadow-sm border-0 rounded-3 h-100" style="background-color: #e9ffe8;">
+                        <div class="card-body p-4">
+                            <h5 class="card-title text-success fw-bold mb-3">CYS - Cyber Security</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2 d-flex align-items-center">
+                                    <i class="bi bi-whatsapp text-success me-2"></i>
+                                    <a href="https://wa.me/123456789 " target="_blank" class="text-decoration-none text-dark fw-medium">Majd Al-Ashqar</a>
+                                </li>
+                                <li class="mb-2 d-flex align-items-center">
+                                    <i class="bi bi-whatsapp text-success me-2"></i>
+                                    <a href="https://wa.me/987654321 " target="_blank" class="text-decoration-none text-dark fw-medium">Tarek Saad</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BIT -->
+                <div class="col-md-4">
+                    <div class="card shadow-sm border-0 rounded-3 h-100" style="background-color: #e9ffe8;">
+                        <div class="card-body p-4">
+                            <h5 class="card-title text-success fw-bold mb-3">BIT - Business Info Tech</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2 d-flex align-items-center">
+                                    <i class="bi bi-whatsapp text-success me-2"></i>
+                                    <a href="https://wa.me/123456789 " target="_blank" class="text-decoration-none text-dark fw-medium">Hassan Fawzi</a>
+                                </li>
+                                <li class="mb-2 d-flex align-items-center">
+                                    <i class="bi bi-whatsapp text-success me-2"></i>
+                                    <a href="https://wa.me/987654321 " target="_blank" class="text-decoration-none text-dark fw-medium">Dina Jaber</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    </div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const buttons = document.querySelectorAll("#majorButtons .btn");
+            const curriculumImage = document.getElementById("curriculumImage");
+            const downloadBtn = document.getElementById("downloadBtn");
+
+            // Function to change image source
+            function updateImage(major) {
+                const imgPath = `/img/Study_Plans_Images/${major}.png`;
+                curriculumImage.src = imgPath;
+            }
+
+            // Button click handler
+            buttons.forEach(button => {
+                button.addEventListener("click", function () {
+                    // Update active button styles
+                    buttons.forEach(btn => {
+                        btn.classList.remove("main-button");
+                        btn.classList.add("main-button-outline");
+                    });
+                    this.classList.remove("main-button-outline");
+                    this.classList.add("main-button");
+
+                    // Change image
+                    const major = this.getAttribute("data-major");
+                    updateImage(major);
+                });
+            });
+
+            // Download button
+            downloadBtn.addEventListener("click", function () {
+                const imageUrl = curriculumImage.src;
+                const link = document.createElement("a");
+                link.href = imageUrl;
+                link.download = imageUrl.substring(imageUrl.lastIndexOf('/') + 1); // Get filename
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            });
+        });
+    </script>
+}

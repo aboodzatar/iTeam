@@ -1,0 +1,178 @@
+﻿@model List<iTeam.Models.Doctor>
+@{
+    ViewData["Title"] = "Doctors Emails";
+}
+
+<div class="docemails mb-5 mt-5">
+    <div class="container shadow gpa-main p-5 mt-5 mb-5">
+        <h2 class="mb-2 section-title">Doctors Emails</h2>
+        <h6 class="mb-5">You can find here all the emails of the doctors of the College of Information Technology at the University of Jordan.</h6>
+
+        <!-- Search & Filter Controls -->
+        <div class="d-flex flex-wrap justify-content-start align-items-center mb-4 gap-3">
+            <!-- Search Input -->
+            <div class="input-group w-auto flex-grow-1" style="max-width: 400px;">
+                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                <input type="text" id="searchInput" class="form-control" placeholder="Search doctor by name or email...">
+            </div>
+
+            <!-- Department Filter -->
+            <form id="filterForm" class="d-flex align-items-center">
+                <label class="me-2" for="majors">Choose a department:</label>
+                <select id="majors" name="major" class="form-select w-auto">
+                    <option value="All" selected>All</option>
+                    <option value="CS">CS</option>
+                    <option value="CIS">CIS</option>
+                    <option value="AI">AI</option>
+                    <option value="DS">DS</option>
+                    <option value="CYS">CYS</option>
+                    <option value="BIT">BIT</option>
+                </select>
+            </form>
+        </div>
+
+        <!-- Doctors Table -->
+        <div class="table-responsive">
+            <table border="1" class="table table-hover align-middle">
+                <thead class="fw-bold text-light text-center" style="background-color: #2E6230;">
+                    <tr>
+                        <th scope="col">Doctor Name</th>
+                        <th scope="col">Doctor Email</th>
+                        <th scope="col">Department</th>
+                        <th scope="col">Copy</th>
+                    </tr>
+                </thead>
+                <tbody id="doctorsContainer" class="text-center">
+                    @foreach (var doctor in Model)
+                    {
+                        <tr data-dept="@doctor.Department">
+                            <td>@doctor.Name</td>
+                            <td>@doctor.Email</td>
+                            <td>@doctor.Department</td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-success" onclick="copyText('@doctor.Email')">
+                                    <i class="bi bi-files"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+
+
+<script>
+    // Function to copy email to clipboard
+    function copyText(emailText) {
+        const tempInput = document.createElement("input");
+        tempInput.value = emailText;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+    }
+
+    // Real-time search filter
+    document.getElementById("searchInput").addEventListener("input", function () {
+        filterTable();
+    });
+
+    // Department filter
+    document.getElementById("majors").addEventListener("change", function () {
+        filterTable();
+    });
+
+    // Shared filtering function
+    function filterTable() {
+        const searchInput = document.getElementById("searchInput");
+        const filter = (searchInput.value || '').toLowerCase();
+        const selectedDept = document.getElementById("majors").value;
+        const rows = document.querySelectorAll("#doctorsContainer tr");
+        let visibleCount = 0;
+
+        rows.forEach(row => {
+            const dept = row.getAttribute("data-dept");
+            const cells = row.getElementsByTagName("td");
+            let matchSearch = false;
+            let matchDept = (selectedDept === "All" || dept === selectedDept);
+
+            // Check if any cell matches the search term
+            Array.from(cells).forEach(cell => {
+                if (cell.textContent.toLowerCase().includes(filter)) {
+                    matchSearch = true;
+                }
+            });
+
+            const showRow = matchSearch && matchDept;
+            row.style.display = showRow ? "" : "none";
+
+            if (showRow) visibleCount++;
+        });
+
+        // Show/hide "No doctors found" message
+        const noResultsRow = document.getElementById("noResultsRow");
+
+        if (!noResultsRow) {
+            // Create the message row if it doesn't exist
+            const newRow = document.createElement("tr");
+            newRow.id = "noResultsRow";
+            newRow.innerHTML = `
+                <td colspan="4" class="text-center text-muted py-3">No doctors found</td>
+            `;
+            document.querySelector("#doctorsContainer").appendChild(newRow);
+        }
+
+        if (visibleCount === 0) {
+            document.getElementById("noResultsRow").style.display = "";
+        } else {
+            if (noResultsRow) noResultsRow.style.display = "none";
+        }
+    }
+</script>
+
+
+
+
+
+
+
+
+
+<style>
+
+    .table-responsive thead th {
+        background-color: #e9ffe8;
+        color: #2E6230;
+        font-weight: bold;
+    }
+    /* Copy Button Styles */
+
+
+        .btn-outline-success:hover {
+            background-color: var(--bright-green) !important;
+            color: var(--wit);
+            border-color:var(--grn);
+        }
+
+    /* Input Group Text (Search Bar Icon) */
+    .input-group-text {
+        background-color: var(--bright-green);
+        color: white;
+        border: none;
+    }
+
+    /* Select Dropdown */
+    .form-select {
+        border-color: #ccc;
+        background-color: #e9ffe8 !important;
+    }
+
+        .form-select:focus {
+            border-color: var(--bright-green);
+            box-shadow: 0 0 0 0.2rem rgba(46, 98, 48, 0.25);
+        }
+</style>

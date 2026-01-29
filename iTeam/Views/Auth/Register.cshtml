@@ -1,0 +1,96 @@
+﻿@model iTeam.Models.Auth.RegisterModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        :root {
+            --grn: #2E6230;
+            --bright-green-hover: #00c471;
+            --wit: white;
+        }
+
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .auth-card {
+            max-width: 450px;
+            margin: auto;
+            background-color: var(--wit);
+            border-radius: 1rem;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+        }
+
+        .main-button {
+            background-color: var(--grn);
+            color: var(--wit);
+            border: none;
+        }
+
+            .main-button:hover {
+                background-color: var(--bright-green-hover);
+            }
+
+        .logo {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body class="d-flex align-items-center min-vh-100">
+
+    <div class="container">
+        <div class="auth-card shadow-sm">
+            <img src="~/img/iTeam.png" alt="Logo" class="logo mx-auto d-block mb-3" />
+            <h4 class="text-center mb-4">Create Account</h4>
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger">@TempData["Error"]</div>
+            }
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success">@TempData["Success"]</div>
+            }
+
+            <form asp-action="Register" asp-controller="Auth" method="post">
+                <div class="form-floating mb-3">
+                    <input asp-for="FullName" class="form-control" placeholder="Full Name" required />
+                    <label asp-for="FullName">Full Name</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input asp-for="Username" class="form-control" placeholder="Username" required pattern="[a-z0-9_]{4,}" />
+                    <label asp-for="Username">Username</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input asp-for="Password" type="password" class="form-control" placeholder="Password" required />
+                    <label asp-for="Password">Password</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="Confirm Password" required />
+                    <label asp-for="ConfirmPassword">Confirm Password</label>
+                </div>
+                <button type="submit" class="btn main-button w-100 mt-2 mb-4">Sign Up</button>
+            </form>
+
+            <p class="mt-3 text-center text-muted">
+                Already have an account?
+                <a asp-action="Login" asp-controller="Auth" class="text-success fw-bold">Login</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
